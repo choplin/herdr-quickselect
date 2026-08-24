@@ -40,7 +40,7 @@ URL opening uses `open` on macOS and `xdg-open` on Linux.
 Install the plugin:
 
 ```sh
-herdr plugin install choplin/herdr-plugins/herdr-quickselect
+herdr plugin install choplin/herdr-quickselect
 ```
 
 Add a URL-opening keybinding to `~/.config/herdr/config.toml`:
