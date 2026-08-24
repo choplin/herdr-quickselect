@@ -283,3 +283,7 @@ gofumpt -w .
 go test ./...
 golangci-lint run
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
