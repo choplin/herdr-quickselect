@@ -1,6 +1,6 @@
 id = "choplin.quickselect"
 name = "Quick Select"
-version = "0.3.0"
+version = "0.1.0"
 min_herdr_version = "0.8.2"
 description = "Select visible pane text and run configurable actions"
 platforms = ["linux", "macos"]
