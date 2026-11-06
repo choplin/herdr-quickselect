@@ -41,13 +41,20 @@ func MapViewport(text string, width, height int) Viewport {
 	current := ""
 	currentSegments := make([]Segment, 0)
 	for rowIndex, row := range rows {
+		logicalRow := row
+		columnStart := 0
+		if len(currentSegments) != 0 {
+			logicalRow = strings.TrimLeft(row, " \t")
+			columnStart = runewidth.StringWidth(row[:len(row)-len(logicalRow)])
+		}
 		start := len(current)
-		current += row
+		current += logicalRow
 		currentSegments = append(currentSegments, Segment{
 			LogicalLine:  len(viewport.LogicalLines),
 			LogicalStart: start,
 			LogicalEnd:   len(current),
 			Row:          rowIndex,
+			ColumnStart:  columnStart,
 			ColumnEnd:    runewidth.StringWidth(row),
 		})
 		if width == 0 || runewidth.StringWidth(row) < width {
